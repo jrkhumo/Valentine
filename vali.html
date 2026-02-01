@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Valentine 💜</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #5a189a, #9d4edd);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            font-size: 20px;
+            color: rgba(255, 182, 255, 0.8);
+            animation: floatUp 6s linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            color: white;
+            width: 320px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            z-index: 2;
+        }
+
+        h1 {
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .sign-in-btn {
+            background: #c77dff;
+            color: white;
+        }
+
+        .yes-btn {
+            background: #ff4d6d;
+            color: white;
+            margin-right: 10px;
+        }
+
+        .no-btn {
+            background: #6c757d;
+            color: white;
+            position: absolute;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .valentine-box {
+            position: relative;
+            height: 200px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sign In Screen -->
+    <div class="card" id="signInCard">
+        <h1>Sign In 💜</h1>
+        <button class="sign-in-btn" onclick="showValentine()">Sign In</button>
+    </div>
+
+    <!-- Valentine Screen -->
+    <div class="card hidden" id="valentineCard">
+        <h1>Lemo 💜</h1>
+        <p>Will you be my Valentine?</p>
+
+        <div class="valentine-box">
+            <button class="yes-btn" onclick="yesClicked()">Yes 💖</button>
+            <button class="no-btn" id="noBtn">No 💔</button>
+        </div>
+    </div>
+
+    <script>
+        function showValentine() {
+            document.getElementById("signInCard").classList.add("hidden");
+            document.getElementById("valentineCard").classList.remove("hidden");
+        }
+
+        function yesClicked() {
+            alert("Yay!!! 💜 You made my heart happy 💕");
+        }
+
+        // No button runs away
+        const noBtn = document.getElementById("noBtn");
+        noBtn.addEventListener("mouseover", () => {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        });
+
+        // Floating Hearts Generator
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💜";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 15 + 15 + "px";
+            heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        setInterval(createHeart, 400);
+    </script>
+
+</body>
+</html>
